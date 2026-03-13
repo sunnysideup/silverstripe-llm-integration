@@ -13,6 +13,8 @@ class LLMBuildContextTask extends BuildTask
 
     protected $description = 'Builds the LLM Context for the current models.';
 
+    private static $segment = 'llm-build-context-task';
+
     public function run($request)
     {
         $obj = BuildContext::singleton();
