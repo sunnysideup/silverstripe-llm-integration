@@ -12,14 +12,6 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\Forms\RequiredFields
-  * NEW: SilverStripe\Forms\RequiredFieldsValidator ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\Forms\RequiredFields - renamed to RequiredFieldsValidator. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\ORM\DB;
@@ -83,7 +75,7 @@ class AskQuestion extends Controller
                 ->addExtraClass('btn btn-primary')
         );
 
-        $validator = RequiredFields::create('Question');
+        $validator = RequiredFieldsValidator::create('Question');
 
         return Form::create($this, 'QuestionForm', $fields, $actions, $validator)
             ->setFormMethod('POST')
