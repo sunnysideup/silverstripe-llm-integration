@@ -1,13 +1,13 @@
 <?php
 
 
-namespace Sunnnysideup\LLMIntegration\Tasks;
+namespace Sunnysideup\LlmIntegration\Tasks;
 
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
-use Sunnysideup\LLMIntegration\Api\BuildContext;
+use Sunnysideup\LlmIntegration\Api\BuildContext;
 
 class LLMBuildContextTask extends BuildTask
 {

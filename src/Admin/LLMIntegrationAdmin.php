@@ -1,12 +1,12 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Admin;
+namespace Sunnysideup\LlmIntegration\Admin;
 
 use SilverStripe\Admin\ModelAdmin;
 
-use Sunnnysideup\LLMIntegration\Model\LLMThreadProvider;
-use Sunnnysideup\LLMIntegration\Model\LLMQuestionAndAnswer;
-use Sunnnysideup\LLMIntegration\Model\ModelContextProvider;
+use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
+use Sunnysideup\LlmIntegration\Model\LLMQuestionAndAnswer;
+use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 
 class LLMIntegrationAdmin extends ModelAdmin
 {

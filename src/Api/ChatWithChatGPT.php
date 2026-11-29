@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Api;
+namespace Sunnysideup\LlmIntegration\Api;
 
 use CURLFile;
 use ReflectionClass;
@@ -16,8 +16,8 @@ use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Security;
-use Sunnnysideup\LLMIntegration\Model\LLMThreadProvider;
-use Sunnnysideup\LLMIntegration\Model\ModelContextProvider;
+use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
+use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 
 class ChatWithChatGPT
 {
@@ -36,7 +36,7 @@ When answering:
 - Output PHP code only (no prose, no backticks, no ```php fences).
 - Use PHP 8.3 syntax and SilverStripe ORM where possible.
 - The code must run without errors in a standard Silverstripe 5 project.
-- As part of the php code, you can ask yourself a question. You do it with the following method: \Sunnysideup\LLMIntegration\Api\ChatWithChatGPT::singleton()->AskQuestionOutsideOfThread(fooBar): string; This will be helpful if you want to review some content as part your PHP code so that you can give a better answer.
+- As part of the php code, you can ask yourself a question. You do it with the following method: \Sunnysideup\LlmIntegration\Api\ChatWithChatGPT::singleton()->AskQuestionOutsideOfThread(fooBar): string; This will be helpful if you want to review some content as part your PHP code so that you can give a better answer.
 - Always check canView(), canCreate(), canEdit(), and canDelete() as appropriate.
 - The final line MUST be a return statement with a human-readable answer.
 - Return the human-readable answer as HTML.

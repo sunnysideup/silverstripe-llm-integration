@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Control;
+namespace Sunnysideup\LlmIntegration\Control;
 
 use RuntimeException;
 use SilverStripe\Control\Controller;
@@ -16,12 +16,12 @@ use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\ORM\DB;
 use SilverStripe\View\Requirements;
-use Sunnnysideup\LLMIntegration\Model\LLMQuestionAndAnswer;
-use Sunnysideup\LLMIntegration\Api\BuildContext;
-use Sunnysideup\LLMIntegration\Api\BuildThread;
-use Sunnysideup\LLMIntegration\Api\ChatWithChatGPT;
-use Sunnnysideup\LLMIntegration\Model\ModelContextProvider;
-use Sunnnysideup\LLMIntegration\Model\LLMThreadProvider;
+use Sunnysideup\LlmIntegration\Model\LLMQuestionAndAnswer;
+use Sunnysideup\LlmIntegration\Api\BuildContext;
+use Sunnysideup\LlmIntegration\Api\BuildThread;
+use Sunnysideup\LlmIntegration\Api\ChatWithChatGPT;
+use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
+use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
 use Throwable;
 
 class AskQuestion extends Controller
