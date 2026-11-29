@@ -15,9 +15,8 @@
   ],
   "license": "BSD-3-Clause",
   "require": {
-    "silverstripe/framework": "^5.0",
-    "silverstripe/admin": "^2.0",
-    "khalsa-jio/silverstripe-ai-nexus": "^0.1"
+    "silverstripe/framework": "^6.0",
+    "silverstripe/admin": "^3.0"
   },
   "require-dev": {
     "sunnysideup/sswebpack_engine_only": "dev-main",
@@ -50,7 +49,8 @@
     }
   ],
   "suggest": {
-    "hudhaifas/silverstripe-gpt-actions": "Provides additional GPT actions for SilverStripe CMS."
+    "hudhaifas/silverstripe-gpt-actions": "Provides additional GPT actions for SilverStripe CMS.",
+    "khalsa-jio/silverstripe-ai-nexus": "Removed by the Silverstripe 6 upgrade, not compatible yet (no-compatible-stable-release). Was ^0.1 in require. Fix it by hand, then run: composer require khalsa-jio/silverstripe-ai-nexus:^0.1"
   },
   "repositories": [
     {
