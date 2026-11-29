@@ -51,5 +51,11 @@
   ],
   "suggest": {
     "hudhaifas/silverstripe-gpt-actions": "Provides additional GPT actions for SilverStripe CMS."
-  }
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/sunnysideup/silverstripe-ai-nexus.git"
+    }
+  ]
 }
