@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Traits;
+namespace Sunnysideup\LlmIntegration\Traits;
 
 trait EditModelTrait
 {

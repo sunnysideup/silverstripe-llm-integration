@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Api;
+namespace Sunnysideup\LlmIntegration\Api;
 
 use CURLFile;
 use ReflectionClass;
@@ -21,7 +21,7 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\MemberPassword;
-use Sunnnysideup\LLMIntegration\Model\ModelContextProvider;
+use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 use Throwable;
 
 class BuildContext

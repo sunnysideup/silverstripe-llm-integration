@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnysideup\LLMIntegration\Api;
+namespace Sunnysideup\LlmIntegration\Api;
 
 use CURLFile;
 use ReflectionClass;
@@ -15,8 +15,8 @@ use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Security;
-use Sunnnysideup\LLMIntegration\Model\LLMThreadProvider;
-use Sunnnysideup\LLMIntegration\Model\ModelContextProvider;
+use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
+use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 
 class BuildThread
 {

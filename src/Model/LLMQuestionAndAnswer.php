@@ -1,6 +1,6 @@
 <?php
 
-namespace Sunnnysideup\LLMIntegration\Model;
+namespace Sunnysideup\LlmIntegration\Model;
 
 use ReflectionClass;
 use ReflectionMethod;
