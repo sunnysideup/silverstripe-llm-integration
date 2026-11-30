@@ -91,12 +91,12 @@ class AskQuestion extends Controller
             'ThreadID' => $this->getThread()->ID,
             'Archived' => false,
         ];
-        $quetion = LLMThreadProvider::get()->filter($filter)->first();
-        if (!$quetion) {
-            $question = LLMThreadProvider::create($filter);
-            $question->write();
+        $existing = LLMQuestionAndAnswer::get()->filter($filter)->first();
+        if (!$existing) {
+            $existing = LLMQuestionAndAnswer::create($filter);
+            $existing->write();
         }
-        return $question->ID;
+        return (string) $existing->ID;
     }
 
 
@@ -125,7 +125,7 @@ class AskQuestion extends Controller
         $reminder = $chat->config()->get('reminder_text');
         $chat->talkToChatGPT("threads/{$threadId}/messages", 'POST', [
             'role' => 'user',
-            'content' => $reminder . "\n\nQuestion: " . $question,
+            'content' => $reminder . "\n\nQuestion: " . $question->Question,
         ]);
 
         // get run id
