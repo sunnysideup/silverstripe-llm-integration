@@ -3,21 +3,11 @@
 namespace Sunnysideup\LlmIntegration\Api;
 
 use CURLFile;
-use ReflectionClass;
-use ReflectionMethod;
 use RuntimeException;
-use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Environment;
 use SilverStripe\Core\Extensible;
-use SilverStripe\Core\Flushable;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\Core\Injector\Injector;
-use SilverStripe\ORM\DataObject;
-use SilverStripe\Security\Security;
-use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
-use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 
 class ChatWithChatGPT
 {
@@ -25,17 +15,19 @@ class ChatWithChatGPT
     use Configurable;
     use Injectable;
     use Extensible;
+
     private static string $model_name = 'gpt-4o';
 
     private static float $temperature = 0.3;
 
     private static string $context_instructions = 'Use the attached file as your reference context for answering any question.';
+
     private static string $standard_instructions = <<<TXT
 When answering:
 - You are an expert SilverStripe developer. Provide concise and accurate answers based on the provided context and file.
 - Output PHP code only (no prose, no backticks, no ```php fences).
 - Use PHP 8.3 syntax and SilverStripe ORM where possible.
-- The code must run without errors in a standard Silverstripe 5 project.
+- The code must run without errors in a standard Silverstripe 6 project.
 - As part of the php code, you can ask yourself a question. You do it with the following method: \Sunnysideup\LlmIntegration\Api\ChatWithChatGPT::singleton()->AskQuestionOutsideOfThread(fooBar): string; This will be helpful if you want to review some content as part your PHP code so that you can give a better answer.
 - Always check canView(), canCreate(), canEdit(), and canDelete() as appropriate.
 - The final line MUST be a return statement with a human-readable answer.

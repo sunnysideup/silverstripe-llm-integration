@@ -2,16 +2,12 @@
 
 namespace Sunnysideup\LlmIntegration\Model;
 
-use ReflectionClass;
-use ReflectionMethod;
-use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Flushable;
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
 
 class ModelContextProvider extends DataObject
 {
     private static string $table_name = 'LLMIntegration_ModelContextProvider';
+
     private static $singular_name = 'Model Context Provider';
 
     private static $plural_name = 'Model Context Providers';
@@ -66,7 +62,7 @@ class ModelContextProvider extends DataObject
     }
 
 
-    public function onAfterWrite()
+    protected function onAfterWrite()
     {
         parent::onAfterWrite();
         if ($this->Archived) {

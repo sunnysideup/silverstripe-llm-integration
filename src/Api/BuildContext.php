@@ -2,7 +2,6 @@
 
 namespace Sunnysideup\LlmIntegration\Api;
 
-use CURLFile;
 use ReflectionClass;
 use ReflectionIntersectionType;
 use ReflectionMethod;
@@ -13,9 +12,7 @@ use RuntimeException;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Config\Configurable;
-use SilverStripe\Core\Environment;
 use SilverStripe\Core\Extensible;
-use SilverStripe\Core\Flushable;
 use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
@@ -31,7 +28,7 @@ class BuildContext
     use Extensible;
     use Configurable;
 
-    private const FIELDS = [
+    private const array FIELDS = [
         'db',
         'belongs_to',
         'has_one',
@@ -124,7 +121,7 @@ class BuildContext
             $parentClass = $reflection->getParentClass();
 
             $fields = [];
-            foreach (static::FIELDS as $field) {
+            foreach (self::FIELDS as $field) {
                 $fieldData = $config->get($field);
                 if (!empty($fieldData) && is_array($fieldData)) {
                     $fields[$field] = $fieldData;
@@ -262,11 +259,11 @@ class BuildContext
         }
 
         if ($type instanceof ReflectionUnionType) {
-            return implode('|', array_map(fn($t) => $this->formatType($t), $type->getTypes()));
+            return implode('|', array_map($this->formatType(...), $type->getTypes()));
         }
 
         if ($type instanceof ReflectionIntersectionType) {
-            return implode('&', array_map(fn($t) => $this->formatType($t), $type->getTypes()));
+            return implode('&', array_map($this->formatType(...), $type->getTypes()));
         }
 
         return '';
