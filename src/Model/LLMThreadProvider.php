@@ -2,20 +2,17 @@
 
 namespace Sunnysideup\LlmIntegration\Model;
 
-use ReflectionClass;
-use ReflectionMethod;
-use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Flushable;
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Member;
 
 class LLMThreadProvider extends DataObject
 {
     private static string $table_name = 'LLMIntegration_LLMThreadProvider';
+
     private static $singular_name = 'LLM Chat';
 
     private static $plural_name = 'LLM Chats';
+
     private static array $db = [
         'ThreadID' => 'Varchar(255)',
         'Archived' => 'Boolean',
@@ -55,7 +52,7 @@ class LLMThreadProvider extends DataObject
     }
 
 
-    public function onAfterWrite()
+    protected function onAfterWrite()
     {
         parent::onAfterWrite();
         if ($this->Archived) {
@@ -66,6 +63,7 @@ class LLMThreadProvider extends DataObject
             }
         }
     }
+
     public function getReadonlyFields(): array
     {
         return [

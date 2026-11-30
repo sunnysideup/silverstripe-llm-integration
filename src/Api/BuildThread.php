@@ -2,18 +2,11 @@
 
 namespace Sunnysideup\LlmIntegration\Api;
 
-use CURLFile;
-use ReflectionClass;
-use ReflectionMethod;
-use SilverStripe\Core\ClassInfo;
+use RuntimeException;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Config\Configurable;
-use SilverStripe\Core\Environment;
 use SilverStripe\Core\Extensible;
-use SilverStripe\Core\Flushable;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\Core\Injector\Injector;
-use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Security;
 use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
 use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
@@ -44,7 +37,7 @@ class BuildThread
         $threadId = $thread['id'] ?? null;
 
         if (empty($threadId)) {
-            throw new \RuntimeException('Failed to create LLM thread: ' . json_encode($thread));
+            throw new RuntimeException('Failed to create LLM thread: ' . json_encode($thread));
         }
         $filter['ThreadID'] = $threadId;
         $id = LLMThreadProvider::create($filter)->write();

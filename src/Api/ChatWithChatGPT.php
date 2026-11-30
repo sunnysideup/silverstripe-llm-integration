@@ -3,21 +3,11 @@
 namespace Sunnysideup\LlmIntegration\Api;
 
 use CURLFile;
-use ReflectionClass;
-use ReflectionMethod;
 use RuntimeException;
-use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Environment;
 use SilverStripe\Core\Extensible;
-use SilverStripe\Core\Flushable;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\Core\Injector\Injector;
-use SilverStripe\ORM\DataObject;
-use SilverStripe\Security\Security;
-use Sunnysideup\LlmIntegration\Model\LLMThreadProvider;
-use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
 
 class ChatWithChatGPT
 {
@@ -25,11 +15,13 @@ class ChatWithChatGPT
     use Configurable;
     use Injectable;
     use Extensible;
+
     private static string $model_name = 'gpt-4o';
 
     private static float $temperature = 0.3;
 
     private static string $context_instructions = 'Use the attached file as your reference context for answering any question.';
+
     private static string $standard_instructions = <<<TXT
 When answering:
 - You are an expert SilverStripe developer. Provide concise and accurate answers based on the provided context and file.

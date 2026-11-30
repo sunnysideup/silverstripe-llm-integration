@@ -1,21 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\LlmIntegration\Model;
 
-use ReflectionClass;
-use ReflectionMethod;
-use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Flushable;
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\Security\Member;
 
 class LLMQuestionAndAnswer extends DataObject
 {
     private static string $table_name = 'LLMIntegration_LLMQuestionAndAnswer';
+
     private static $singular_name = 'LLM Question and Answer';
 
     private static $plural_name = 'LLM Questions and Answers';
+
     private static array $db = [
         'Question' => 'Text',
         'PHPRetrievalStarted' => 'Boolean',

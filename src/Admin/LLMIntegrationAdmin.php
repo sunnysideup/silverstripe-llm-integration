@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\LlmIntegration\Admin;
 
 use SilverStripe\Admin\ModelAdmin;

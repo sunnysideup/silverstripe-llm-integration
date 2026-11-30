@@ -6,18 +6,14 @@ use RuntimeException;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\HTTPResponse;
-use SilverStripe\Core\Config\Config;
-use SilverStripe\Core\Environment;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 
 use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextareaField;
-use SilverStripe\ORM\DB;
 use SilverStripe\View\Requirements;
 use Sunnysideup\LlmIntegration\Model\LLMQuestionAndAnswer;
-use Sunnysideup\LlmIntegration\Api\BuildContext;
 use Sunnysideup\LlmIntegration\Api\BuildThread;
 use Sunnysideup\LlmIntegration\Api\ChatWithChatGPT;
 use Sunnysideup\LlmIntegration\Model\ModelContextProvider;
@@ -108,13 +104,12 @@ class AskQuestion extends Controller
     {
         // get question
         $question = $this->getQuestionFromRequest($request, ['PHPRetrievalStarted' => false]);
-        if (!$question) {
+        if (!$question instanceof LLMQuestionAndAnswer) {
             $question = $this->getQuestionFromRequest($request, ['PHPRetrievalStarted' => true]);
-            if ($question) {
+            if ($question instanceof LLMQuestionAndAnswer) {
                 return $this->jsonResponse('done', 'PHP retrieval already started.');
-            } else {
-                return $this->jsonResponse('error', 'No question found.');
             }
+            return $this->jsonResponse('error', 'No question found.');
         }
         // mark as started
         $question->PHPRetrievalStarted = true;
@@ -154,13 +149,12 @@ class AskQuestion extends Controller
     {
         // get question
         $question = $this->getQuestionFromRequest($request, ['PHPRetrievalStarted' => true, 'PHPRetrievalCompleted' => false]);
-        if (!$question) {
+        if (!$question instanceof LLMQuestionAndAnswer) {
             $question = $this->getQuestionFromRequest($request, ['PHPRetrievalStarted' => true, 'PHPRetrievalCompleted' => true]);
-            if ($question) {
+            if ($question instanceof LLMQuestionAndAnswer) {
                 return $this->jsonResponse('done', 'PHP retrieval already completed.');
-            } else {
-                return $this->jsonResponse('error', 'No question found.');
             }
+            return $this->jsonResponse('error', 'No question found.');
         }
 
         // get thread and run id
@@ -203,13 +197,12 @@ class AskQuestion extends Controller
     {
         // get question
         $question = $this->getQuestionFromRequest($request, ['PHPRetrievalCompleted' => true, 'PHPExecutionStarted' => false]);
-        if (!$question) {
+        if (!$question instanceof LLMQuestionAndAnswer) {
             $question = $this->getQuestionFromRequest($request, ['PHPRetrievalCompleted' => true, 'PHPExecutionStarted' => true]);
-            if ($question) {
+            if ($question instanceof LLMQuestionAndAnswer) {
                 return $this->jsonResponse('done', 'PHP execution already started.');
-            } else {
-                return $this->jsonResponse('error', 'No question found.');
             }
+            return $this->jsonResponse('error', 'No question found.');
         }
 
         // mark as started
@@ -231,8 +224,8 @@ class AskQuestion extends Controller
                     $answer = 'No result returned.';
                 }
             }
-        } catch (Throwable $e) {
-            $answer = 'Error: ' . $e->getMessage();
+        } catch (Throwable $throwable) {
+            $answer = 'Error: ' . $throwable->getMessage();
         }
 
         // save answer
@@ -248,7 +241,7 @@ class AskQuestion extends Controller
     public function getfinalanswer(HTTPRequest $request): HTTPResponse
     {
         $question = $this->getQuestionFromRequest($request, ['PHPExecutionCompleted' => true]);
-        if (!$question) {
+        if (!$question instanceof LLMQuestionAndAnswer) {
             return $this->jsonResponse('pending', 'Question is still being processed.');
         }
         return $this->jsonResponse('done', 'PHP execution completed.', ['answer' => $question->Answer]);
@@ -264,8 +257,7 @@ class AskQuestion extends Controller
 
         // 1. Get latest assistant (created by BuildContext)
         $this->contextCache = ModelContextProvider::get()
-            ->filter(['SentToLLM' => true, 'Archived' => false, 'AssistantID:Not' => ''])
-            ->sort('ID', 'DESC')
+            ->filter(['SentToLLM' => true, 'Archived' => false, 'AssistantID:Not' => ''])->sort(['ID' => 'DESC'])
             ->first();
 
         if (!$this->contextCache || !$this->contextCache->AssistantID) {
@@ -281,6 +273,7 @@ class AskQuestion extends Controller
     }
 
     protected $threadCache = null;
+
     protected function getThread(): ?LLMThreadProvider
     {
         if ($this->threadCache) {
